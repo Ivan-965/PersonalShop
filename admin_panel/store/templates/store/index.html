@@ -1,70 +1,120 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head> <!-- Шапка сайта это то, что мы видим в браузере, когда открываем страницу -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PersonalShop</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-        }
-
-        .container {
-            text-align: center;
-            padding: 3rem;
-            max-width: 600px;
-        }
-
-        h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            background: linear-gradient(90deg, #f7971e, #ffd200);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        p {
-            font-size: 1.2rem;
-            color: #b0b0b0;
-            margin-bottom: 2rem;
-            line-height: 1.6;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 1rem 2.5rem;
-            background: linear-gradient(90deg, #f7971e, #ffd200);
-            color: #000;
-            text-decoration: none;
-            border-radius: 50px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(247, 151, 30, 0.4);
-        }
-    </style>
+    <title>Store — Интернет-магазин</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
-    <div class="container">
-        <h1>Добро пожаловать в PersonalShop!</h1>
-        <p>Заказывайте товары быстро и удобно через нашего Telegram-бота.</p>
-        <a href="https://telegram.me/P_shop404Bot" class="btn" target="_blank">Открыть бота</a>
+<!-- Шапка сайта самая верхняя часть сайта -->
+<header class="header">
+    <div class="container header-content">
+        <a href="/" class="logo">Store</a>
+        <nav class="navigation">
+            <a href="/">Главная</a>
+            <a href="#products">Товары</a>
+            <a href="#about">О магазине</a>
+        </nav>
+        6
+        <a href="#" class="cart">Корзина</a>
     </div>
+</header>
+<!-- Наш основной блок -->
+<main>
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <p class="subtitle">Добро пожаловать в Store</p>
+                <h1>Всё необходимое<br>в одном месте</h1>
+                <p class="description">
+                    Находите интересные товары,
+                    выбирайте понравившиеся и оформляйте покупки.
+                </p>
+                <a href="#products" class="button">
+                    Перейти к товарам
+                </a>
+            </div>
+            <div class="hero-image">
+                <span>STORE</span>
+            </div>
+        </div>
+    </section>
+    <!-- Секция отдельных категорий -->
+    <section class="categories">
+        <div class="container">
+            <h2>Наши категории</h2>
+            <div class="category-list">
+                <div class="category-item">Торты</div>
+                <div class="category-item">Десерты</div>
+                <div class="category-item">Фрукты</div>
+            </div>
+        </div>
+    </section>
+    <!-- Еще одна секция: Товары, обратите внимание, теги одинаковы-->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Популярные товары</h2>
+                <p>Посмотрите, что мы подготовили для вас</p>
+            </div>
+            <div class="product-list">
+                <div class="product-card">
+                    <div class="product-image image-one">
+                        <span>01</span>
+                    </div>
+                    <h3>Товар номер один</h3>
+                    <p>Интересный и полезный товар</p>
+                    <div class="product-bottom">
+                        <strong>120 руб</strong>
+                        <button>Подробнее</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image image-two">
+                        7
+                        <span>02</span>
+                    </div>
+                    <h3>Товар номер два</h3>
+                    <p>Отличный выбор на каждый день</p>
+                    <div class="product-bottom">
+                        <strong>85 руб</strong>
+                        <button>Подробнее</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image image-three">
+                        <span>03</span>
+                    </div>
+                    <h3>Товар номер три</h3>
+                    <p>То, что может вам понравиться</p>
+                    <div class="product-bottom">
+                        <strong>150 руб</strong>
+                        <button>Подробнее</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- еще одна секция: О магазине -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2>О нашем магазине</h2>
+            <p>
+                Store — это простой и удобный магазин,
+                ведь его разработали Ваня, Тима, Матвей, Алиса, Марго и Кирилл.
+                Они стремятся сделать покупки понятными и комфортными.
+            </p>
+        </div>
+    </section>
+</main>
+<!-- Подвал сайта. footer -->
+<footer class="footer">
+    <div class="container">
+        <p>Store — Мой магазин, мои правила</p>
+        <p>© 2026 Все права защищены</p>
+    </div>
+</footer>
 </body>
 </html>

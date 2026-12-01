@@ -1,0 +1,59 @@
+/*Базовые настройки стилей*/
+
+* {
+    box-sizing: border-box;
+    }
+
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f4f4;
+    color: 'bright-blue';
+    }
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    }
+
+/*Шапка сайта*(header)*/
+
+.header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #eeeeee;
+    padding: 20px 0;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items:center;}
+
+.logo {
+    color: #292929;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+    }
+
+.navigation {
+    display: flex;
+    gap: 25px;
+
+    }
+
+.navigation a {
+    color: #555555;
+    text-decoration: none;
+    }
+
+.navigation a:hover {
+    color: #007bff;
+    }
+
+.cart {
+    color: #c46b4e;
+    text-decoration: none;
+    font-weight: bold;
+    }
