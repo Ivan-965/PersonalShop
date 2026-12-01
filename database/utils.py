@@ -240,13 +240,10 @@ def db_get_product_for_delete(chat_id):
         )
         return session.execute(query).fetchall()
 
-def db_increase_product_quantity(cart_id):
-    pass
-
 def db_increase_product_quantity(finally_cart_id):
     ''''увеличение количества товара в корзине'''
     with get_session() as session:
-        item = session.execute(select(FinallyCarts).where(FinallyCarts.cart_id == finally_cart_id)).scalar_one_or_none()
+        item = session.execute(select(FinallyCarts).where(FinallyCarts.id == finally_cart_id)).scalar_one_or_none()
         if not item:
             return False
         product = session.execute(select(Products).where(Products.id == item.product_id)).scalar_one_or_none()
@@ -263,7 +260,7 @@ def db_increase_product_quantity(finally_cart_id):
 def db_decrease_product_quantity(finally_cart_id):
     '''уменьшение количества товара в корзине'''
     with get_session() as session:
-        item = session.execute(select(FinallyCarts).where(FinallyCarts.cart_id == finally_cart_id)).scalar_one_or_none()
+        item = session.execute(select(FinallyCarts).where(FinallyCarts.id == finally_cart_id)).scalar_one_or_none()
         if not item:
             return False
         product = session.execute(select(Products).where(Products.id == item.product_id)).scalar_one_or_none()
@@ -293,7 +290,7 @@ def db_delete_user_by_telegram_id(chat_id):
 
             cart = session.scalar(select(Carts).where(Carts.user_id == user.id))
             if cart:
-                session.execute(delete(Orders).where(FinallyCarts.cart_id == cart.id))
+                session.execute(delete(Orders).where(Orders.cart_id == cart.id))
                 session.execute(delete(FinallyCarts).where(FinallyCarts.cart_id == cart.id))
                 session.execute(delete(Carts).where(Carts.id == cart.id))
 

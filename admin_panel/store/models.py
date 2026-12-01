@@ -64,3 +64,37 @@ class Orders(models.Model):
 
     def __str__(self):
         return f"{self.product_name} x{self.quantity} — {self.final_price} руб"
+
+
+class Carts(models.Model):
+    total_price = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    total_products = models.IntegerField(default=0)
+    user = models.OneToOneField(Users, on_delete=models.CASCADE, related_name='carts', db_column='user_id', verbose_name='Пользователь')
+
+    class Meta:
+        db_table = 'carts'
+        managed = False
+        verbose_name = 'Корзина'
+        verbose_name_plural = 'Корзины'
+        ordering = ['id']
+
+    def __str__(self):
+        return f'Корзина #{self.id}'
+
+
+class FinallyCarts(models.Model):
+    product_id = models.IntegerField(verbose_name='Товар')
+    product_name = models.CharField(max_length=50, verbose_name='Название')
+    final_price = models.DecimalField(max_digits=10, decimal_places=2, verbose_name='Цена')
+    quantity = models.IntegerField(verbose_name='Количество')
+    cart = models.ForeignKey(Carts, on_delete=models.CASCADE, related_name='items', db_column='cart_id', verbose_name='Корзина')
+
+    class Meta:
+        db_table = 'finally_carts'
+        managed = False
+        verbose_name = 'Товар в корзине'
+        verbose_name_plural = 'Товары в корзине'
+        ordering = ['id']
+
+    def __str__(self):
+        return f"{self.product_name} x{self.quantity} — Корзина #{self.cart_id}"

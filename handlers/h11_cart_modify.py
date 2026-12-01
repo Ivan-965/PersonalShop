@@ -81,5 +81,14 @@ async def decrease_quantity(callback: CallbackQuery, bot: Bot):
 @router.callback_query(F.data == "back_to_cart_review")
 async def back_to_cart(callback: CallbackQuery):
     """Возврат к просмотру товаров в корзине"""
-    await callback.message.edit_text("Ваша корзина:", reply_markup=cart_actions_kb())
+    user_id = callback.from_user.id
+    cart_items = db_get_cart_items(user_id)
+
+    if not cart_items:
+        await callback.message.edit_text("Ваша Корзинка пустая! Добавьте товары в нее.", reply_markup=cart_actions_kb())
+        await callback.answer()
+        return
+
+    text = generate_cart_text(cart_items)
+    await callback.message.edit_text(text=text, reply_markup=cart_actions_kb())
     await callback.answer()

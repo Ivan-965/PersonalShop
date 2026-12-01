@@ -33,7 +33,7 @@ async def show_cart(chat_id: int, send_fn):
 
     for item in cart_items:
         total = float(item["final_price"]) + total
-        text += f"{item["product_name"]} - {item["quantity"]}шт. - {item["final_price"]}₽\n"
+        text += f"{item['product_name']} - {item['quantity']}шт. - {item['final_price']}₽\n"
 
     text += f"\nИтоговая сумма:{total}₽"
     await send_fn(text, reply_markup= cart_actions_kb())

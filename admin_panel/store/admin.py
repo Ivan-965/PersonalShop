@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Users, Categories, Products, Orders
+from .models import Users, Categories, Products, Orders, Carts, FinallyCarts
 
 
 @admin.register(Users)
@@ -31,4 +31,18 @@ class ProductsAdmin(admin.ModelAdmin):
 class OrdersAdmin(admin.ModelAdmin):
     list_display = ('id', 'product_name', 'quantity', 'final_price', 'created_at')
     search_fields = ('product_name', 'created_at',)
+
+
+@admin.register(Carts)
+class CartsAdmin(admin.ModelAdmin):
+    list_display = ('id', 'user', 'total_price', 'total_products')
+    search_fields = ('user__name', 'user__telegram')
+    list_filter = ('user',)
+
+
+@admin.register(FinallyCarts)
+class FinallyCartsAdmin(admin.ModelAdmin):
+    list_display = ('id', 'cart', 'product_name', 'quantity', 'final_price')
+    search_fields = ('product_name', 'cart__user__name')
+    list_filter = ('cart',)
 
