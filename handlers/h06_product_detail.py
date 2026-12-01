@@ -22,14 +22,6 @@ async def show_product_detail(callback: CallbackQuery, bot: Bot):
     user_cart = db_get_user_cart(chat_id)
 
     if user_cart:
-        db_add_or_update_item(
-            cart_id = user_cart.id,
-            product_id = product.id,
-            product_name = product.product_name,
-            product_price = product.price,
-            increment = 1
-        )
-
         caption = text_for_caption(
             name = product.product_name,
             description = product.description,

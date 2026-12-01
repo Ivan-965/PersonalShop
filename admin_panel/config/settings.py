@@ -7,10 +7,14 @@ PROJECT_ROOT = BASE_DIR.parent
 load_dotenv(PROJECT_ROOT / '.env')
 
 SECRET_KEY = os.getenv('DJANGO_SECRET_KEY')
+csrf_origins_raw = os.getenv('CSRF_TRUSTED_ORIGINS_LIST', '')
+CSRF_TRUSTED_ORIGINS = [origin.strip() for origin in csrf_origins_raw.split(',') if origin.strip()]
 
 DEBUG = True
 
 ALLOWED_HOSTS = ['*']
+
+# CSRF_TRUSTED_ORIGINS = ['https://giant-summit-3740.a.tuna.free']
 
 INSTALLED_APPS = [
     'jazzmin',
