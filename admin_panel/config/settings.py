@@ -1,5 +1,6 @@
 from pathlib import Path
 import os
+
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -51,6 +52,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'django.template.context_processors.media'
             ],
         },
     },
@@ -93,6 +95,9 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
+MEDIA_URL = '/media/'
+MEDIA_ROOT = PROJECT_ROOT / 'media'
+
 MAILERS = {
     'default': {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
@@ -114,7 +119,7 @@ JAZZMIN_SETTINGS = {
         'url': 'admin:index'
     },
         {'name': 'ТГ-бот магазина',
-         'url': 'https://telegram.me/P_shop404Bot',
+         'url': 'https://t.me/P_shop404Bot',
          'new_window': True,
          }, ],
     'icons': {'store.Users': 'fas fa-User',
