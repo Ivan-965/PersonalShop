@@ -9,106 +9,121 @@
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
-    <!-- Шапка сайта -->
-    <header class="header">
-        <div class="container header-content">
-            <a href="/" class="logo">Store</a>
-            <nav class="navigation">
-                <a href="/">Главная</a>
-                <a href="#products">Товары</a>
-                <a href="#about">О магазине</a>
-            </nav>
-            <a href="#" class="cart">Корзина</a>
-        </div>
-    </header>
+<!-- Шапка сайта -->
+<header class="header">
+    <div class="container header-content">
+        <a href="/" class="logo">Store</a>
+        <nav class="navigation">
+            <a href="/">Главная</a>
+            <a href="#products">Товары</a>
+            <a href="#about">О магазине</a>
+        </nav>
+        <a href="#" class="cart">Корзина</a>
+    </div>
+</header>
 
-    <!-- Главный блок -->
-    <main>
-        <section class="hero">
-            <div class="container hero-content">
-                <div class="hero-text">
-                    <p class="subtitle">Добро пожаловать в Store</p>
-                    <h1>Всё необходимое в одном месте</h1>
-                    <p class="description">
-                        Находите интересные товары, выбирайте понравившиеся и оформляйте покупки.
-                    </p>
-                    <a href="#products" class="button">Перейти к товарам</a>
-                </div>
-                <div class="hero-image">
-                    <span>STORE</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- Категории -->
-        <section class="categories">
-            <div class="container">
-                <h2>Наши категории</h2>
-                <div class="category-list">
-                    <div class="category-item">Торты</div>
-                    <div class="category-item">Сыр</div>
-                    <div class="category-item">Печенье</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Товары -->
-        <section class="products" id="products">
-            <div class="container">
-                <div class="section-heading">
-                    <h2>Популярные товары</h2>
-                    <p>Посмотрите, что мы подготовили для вас</p>
-                </div>
-                <div class="product-list">
-                    <div class="product-card">
-                        <div class="product-image image-one"><span>01</span></div>
-                        <h3>Медовик</h3>
-                        <p>Нежный медовый торт</p>
-                        <div class="product-bottom">
-                            <strong>45 руб</strong>
-                            <button>Подробнее</button>
-                        </div>
-                    </div>
-                    <div class="product-card">
-                        <div class="product-image image-two"><span>02</span></div>
-                        <h3>Наполеон</h3>
-                        <p>Классический слоёный торт</p>
-                        <div class="product-bottom">
-                            <strong>55 руб</strong>
-                            <button>Подробнее</button>
-                        </div>
-                    </div>
-                    <div class="product-card">
-                        <div class="product-image image-three"><span>03</span></div>
-                        <h3>Имбирное печенье</h3>
-                        <p>Пряное печенье с корицей</p>
-                        <div class="product-bottom">
-                            <strong>150 руб</strong>
-                            <button>Подробнее</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- О магазине -->
-        <section class="about" id="about">
-            <div class="container">
-                <h2>О нашем магазине</h2>
-                <p>
-                    Store — это простой и удобный магазин, ведь его разработали Ваня, Тима, Матвей, Алиса, Марго и Кирилл.
-                    Они стремятся сделать покупки понятными и комфортными.
+<!-- Главный блок -->
+<main>
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <p class="subtitle">Добро пожаловать в Store</p>
+                <h1>Всё необходимое в одном месте</h1>
+                <p class="description">
+                    Находите интересные товары, выбирайте понравившиеся и оформляйте покупки.
                 </p>
+                <a href="#products" class="button">Перейти к товарам</a>
+                <a href="https://t.me/P_shop404Bot" target="_blank" class="button button-telegram">Открыть
+                    Telegram-бот</a>
             </div>
-        </section>
-    </main>
-
-    <!-- Подвал сайта -->
-    <footer class="footer">
-        <div class="container">
-            <p>Store — Мой магазин, мои правила</p>
-            <p>© 2026 Все права защищены</p>
+            <div class="hero-image">
+                <img src="{{MEDIA_URL}}/apple.jpg" alt="Добропожаловать!">
+            </div>
         </div>
-    </footer>
+    </section>
+
+    <!-- Категории -->
+    <section class="categories">
+        <div class="container">
+            <h2>Наши категории</h2>
+            <div class="category-list">
+
+                {% for category in categories %}
+
+                <div class="category-item">
+                    {{ category.category_name }}
+                </div>
+
+                {% empty %}
+
+                <p>Категории пока отсутствуют.</p>
+
+                {% endfor %}
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Товары -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Популярные товары</h2>
+                <p>Посмотрите, что мы подготовили для вас</p>
+            </div>
+            <div class="product-list">
+
+                {% for product in products %}
+
+                <div class="product-card">
+
+                    <div class="product-image">
+                        <img src="{{ MEDIA_URL }}{{ product.image }}"
+                             alt="{{ product.product_name }}">
+                    </div>
+
+                    <h3>{{ product.product_name }}</h3>
+
+                    <p>{{ product.description }}</p>
+
+                    <div class="product-bottom">
+
+                        <strong>{{ product.price }} руб.</strong>
+
+                        <button>Подробнее</button>
+
+                    </div>
+
+                </div>
+
+                {% empty %}
+
+                <p>Товары пока отсутствуют.</p>
+
+                {% endfor %}
+
+            </div>
+        </div>
+    </section>
+
+    <!-- О магазине -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2>О нашем магазине</h2>
+            <p>
+                Store — это простой и удобный магазин, ведь его разработали Ваня, Тима, Матвей, Алиса, Марго и Кирилл.
+                Они стремятся сделать покупки понятными и комфортными.
+            </p>
+        </div>
+    </section>
+</main>
+
+<!-- Подвал сайта -->
+<footer class="footer">
+    <div class="container">
+        <p>Store — Мой магазин, мои правила</p>
+        <p>© 2026 Все права защищены</p>
+    </div>
+</footer>
 </body>
 </html>
